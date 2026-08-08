@@ -1,0 +1,7 @@
+﻿.venv/
+ochesaf_work/ppe_data/
+ochesaf_work/crops_*/
+ochesaf_work/runs/
+ochesaf_work/incident_data.csv
+*.pt
+__pycache__/
