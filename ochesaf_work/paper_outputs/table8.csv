@@ -1,0 +1,6 @@
+Model,Accuracy (%),Precision (%),Recall (%),ROC-AUC,ROC-AUC SD,Brier score
+Random forest,93.72,83.73,94.59,0.9804,0.0008,0.048
+Multilayer perceptron,94.32,89.0,89.55,0.981,0.0007,0.0431
+Logistic regression,94.04,85.15,93.74,0.9811,0.0009,0.0479
+LightGBM,94.38,88.84,89.98,0.9813,0.0008,0.0427
+XGBoost,94.45,88.6,90.62,0.9817,0.0009,0.0423

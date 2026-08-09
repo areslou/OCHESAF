@@ -1,0 +1,12 @@
+Class,Precision,Recall,mAP@0.5,Test instances
+No_Goggles,0.685,0.843,0.826,159
+No_Shoe,0.776,0.806,0.818,180
+No_Helmet,0.618,0.746,0.732,126
+Safety_Harness,0.649,0.66,0.668,100
+Shoe,0.523,0.612,0.597,67
+Helmet,0.393,0.636,0.47,60
+Goggles,0.512,0.591,0.436,16
+No_Glove,0.232,0.547,0.273,53
+No_Harness,0.293,0.444,0.266,27
+No_BreathingApparatus,0.273,0.323,0.22,62
+Glove,0.313,0.333,0.19,9

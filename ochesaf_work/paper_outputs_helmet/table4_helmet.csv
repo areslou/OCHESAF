@@ -1,0 +1,5 @@
+Model,Accuracy (%),Precision (%),Recall (%),F1 (%),ROC-AUC,Params (M)
+baseline_cnn,92.21,96.39,86.19,91.01,0.98,0.39
+efficientnet_b0,98.17,97.78,98.22,98.0,1.0,4.01
+mobilenetv3_small,97.2,99.65,94.21,96.85,1.0,1.52
+resnet50,98.52,98.44,98.33,98.38,1.0,23.51

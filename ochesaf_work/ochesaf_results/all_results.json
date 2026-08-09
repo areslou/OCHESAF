@@ -1,0 +1,534 @@
+{
+  "dataset_audit": {
+    "description": "Roboflow Universe: safety-jmser/safety_ppe v20 (Safety_PPE, CC BY 4.0)",
+    "splits": {
+      "train": {
+        "images": 9634,
+        "instances": 48724,
+        "per_class": {
+          "No_BreathingApparatus": 10396,
+          "Glove": 6656,
+          "No_Harness": 5638,
+          "No_Helmet": 5352,
+          "No_Goggles": 3906,
+          "No_Glove": 5960,
+          "No_Shoe": 1494,
+          "Shoe": 570,
+          "Goggles": 476,
+          "Helmet": 7426,
+          "Safety_Harness": 850
+        }
+      },
+      "valid": {
+        "images": 1275,
+        "instances": 4377,
+        "per_class": {
+          "No_BreathingApparatus": 695,
+          "Glove": 472,
+          "No_Harness": 435,
+          "No_Helmet": 435,
+          "No_Goggles": 486,
+          "No_Shoe": 763,
+          "No_Glove": 412,
+          "Goggles": 47,
+          "Helmet": 239,
+          "Safety_Harness": 173,
+          "Shoe": 220
+        }
+      },
+      "test": {
+        "images": 267,
+        "instances": 859,
+        "per_class": {
+          "No_Shoe": 180,
+          "No_Goggles": 159,
+          "No_Helmet": 126,
+          "Goggles": 16,
+          "Helmet": 60,
+          "No_BreathingApparatus": 62,
+          "No_Harness": 27,
+          "No_Glove": 53,
+          "Safety_Harness": 100,
+          "Shoe": 67,
+          "Glove": 9
+        }
+      }
+    },
+    "classes": [
+      "Glove",
+      "Goggles",
+      "Helmet",
+      "No_BreathingApparatus",
+      "No_Glove",
+      "No_Goggles",
+      "No_Harness",
+      "No_Helmet",
+      "No_Shoe",
+      "Safety_Harness",
+      "Shoe"
+    ]
+  },
+  "dedup": {
+    "hashed": 11176,
+    "dupe_within_split": 523,
+    "dupe_across_split": 54
+  },
+  "table6": [
+    {
+      "Class": "No_Goggles",
+      "Precision": 0.685,
+      "Recall": 0.843,
+      "mAP@0.5": 0.826,
+      "Test instances": 159
+    },
+    {
+      "Class": "No_Shoe",
+      "Precision": 0.776,
+      "Recall": 0.806,
+      "mAP@0.5": 0.818,
+      "Test instances": 180
+    },
+    {
+      "Class": "No_Helmet",
+      "Precision": 0.618,
+      "Recall": 0.746,
+      "mAP@0.5": 0.732,
+      "Test instances": 126
+    },
+    {
+      "Class": "Safety_Harness",
+      "Precision": 0.649,
+      "Recall": 0.66,
+      "mAP@0.5": 0.668,
+      "Test instances": 100
+    },
+    {
+      "Class": "Shoe",
+      "Precision": 0.523,
+      "Recall": 0.612,
+      "mAP@0.5": 0.597,
+      "Test instances": 67
+    },
+    {
+      "Class": "Helmet",
+      "Precision": 0.393,
+      "Recall": 0.636,
+      "mAP@0.5": 0.47,
+      "Test instances": 60
+    },
+    {
+      "Class": "Goggles",
+      "Precision": 0.512,
+      "Recall": 0.591,
+      "mAP@0.5": 0.436,
+      "Test instances": 16
+    },
+    {
+      "Class": "No_Glove",
+      "Precision": 0.232,
+      "Recall": 0.547,
+      "mAP@0.5": 0.273,
+      "Test instances": 53
+    },
+    {
+      "Class": "No_Harness",
+      "Precision": 0.293,
+      "Recall": 0.444,
+      "mAP@0.5": 0.266,
+      "Test instances": 27
+    },
+    {
+      "Class": "No_BreathingApparatus",
+      "Precision": 0.273,
+      "Recall": 0.323,
+      "mAP@0.5": 0.22,
+      "Test instances": 62
+    },
+    {
+      "Class": "Glove",
+      "Precision": 0.313,
+      "Recall": 0.333,
+      "mAP@0.5": 0.19,
+      "Test instances": 9
+    }
+  ],
+  "table7": [],
+  "latency": {
+    "gpu_fp32_ms": 15.003471999953035,
+    "gpu_fp16_ms": 13.64416299998993,
+    "cpu_fp32_ms": 136.4430960000027,
+    "preprocess_ms": 1.2762904999544844
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "crop_counts": {
+    "train/compliant": 5071,
+    "train/noncompliant": 4086,
+    "valid/compliant": 1088,
+    "valid/noncompliant": 863,
+    "test/compliant": 1065,
+    "test/noncompliant": 898
+  },
+  "crop_rule": "PPE-box crops, 35% margin, pooled and re-split 70/15/15",
+  "table4": [
+    {
+      "Model": "baseline_cnn",
+      "Accuracy (%)": 92.21,
+      "Precision (%)": 96.39,
+      "Recall (%)": 86.19,
+      "F1 (%)": 91.01,
+      "ROC-AUC": 0.98,
+      "Params (M)": 0.39
+    },
+    {
+      "Model": "efficientnet_b0",
+      "Accuracy (%)": 98.17,
+      "Precision (%)": 97.78,
+      "Recall (%)": 98.22,
+      "F1 (%)": 98.0,
+      "ROC-AUC": 1.0,
+      "Params (M)": 4.01
+    },
+    {
+      "Model": "mobilenetv3_small",
+      "Accuracy (%)": 97.2,
+      "Precision (%)": 99.65,
+      "Recall (%)": 94.21,
+      "F1 (%)": 96.85,
+      "ROC-AUC": 1.0,
+      "Params (M)": 1.52
+    },
+    {
+      "Model": "resnet50",
+      "Accuracy (%)": 98.52,
+      "Precision (%)": 98.44,
+      "Recall (%)": 98.33,
+      "F1 (%)": 98.38,
+      "ROC-AUC": 1.0,
+      "Params (M)": 23.51
+    }
+  ],
+  "table4_helmet": [
+    {
+      "Model": "baseline_cnn",
+      "Accuracy (%)": 92.21,
+      "Precision (%)": 96.39,
+      "Recall (%)": 86.19,
+      "F1 (%)": 91.01,
+      "ROC-AUC": 0.98,
+      "Params (M)": 0.39
+    },
+    {
+      "Model": "efficientnet_b0",
+      "Accuracy (%)": 98.17,
+      "Precision (%)": 97.78,
+      "Recall (%)": 98.22,
+      "F1 (%)": 98.0,
+      "ROC-AUC": 1.0,
+      "Params (M)": 4.01
+    },
+    {
+      "Model": "mobilenetv3_small",
+      "Accuracy (%)": 97.2,
+      "Precision (%)": 99.65,
+      "Recall (%)": 94.21,
+      "F1 (%)": 96.85,
+      "ROC-AUC": 1.0,
+      "Params (M)": 1.52
+    },
+    {
+      "Model": "resnet50",
+      "Accuracy (%)": 98.52,
+      "Precision (%)": 98.44,
+      "Recall (%)": 98.33,
+      "F1 (%)": 98.38,
+      "ROC-AUC": 1.0,
+      "Params (M)": 23.51
+    }
+  ],
+  "table4_raw_runs": [
+    {
+      "Model": "baseline_cnn",
+      "Accuracy (%)": 92.21,
+      "Precision (%)": 96.39,
+      "Recall (%)": 86.19,
+      "F1 (%)": 91.01,
+      "ROC-AUC": 0.985,
+      "Params (M)": 0.39,
+      "seed": 0
+    },
+    {
+      "Model": "mobilenetv3_small",
+      "Accuracy (%)": 97.2,
+      "Precision (%)": 99.65,
+      "Recall (%)": 94.21,
+      "F1 (%)": 96.85,
+      "ROC-AUC": 0.9987,
+      "Params (M)": 1.52,
+      "seed": 0
+    },
+    {
+      "Model": "resnet50",
+      "Accuracy (%)": 98.52,
+      "Precision (%)": 98.44,
+      "Recall (%)": 98.33,
+      "F1 (%)": 98.38,
+      "ROC-AUC": 0.9987,
+      "Params (M)": 23.51,
+      "seed": 0
+    },
+    {
+      "Model": "efficientnet_b0",
+      "Accuracy (%)": 98.17,
+      "Precision (%)": 97.78,
+      "Recall (%)": 98.22,
+      "F1 (%)": 98.0,
+      "ROC-AUC": 0.9982,
+      "Params (M)": 4.01,
+      "seed": 0
+    }
+  ],
+  "risk_data": {
+    "source_file": "C:\\Users\\Ares\\Downloads\\OCHESAF\\ochesaf_work\\incident_data.csv",
+    "n_rows": 105996,
+    "features": [
+      "NatureTitle",
+      "Part of Body Title",
+      "EventTitle",
+      "SourceTitle",
+      "Secondary Source Title",
+      "Primary NAICS",
+      "State",
+      "month",
+      "dayofweek"
+    ],
+    "positive_rate": 0.26379297331974794,
+    "target_rule": "amputation"
+  },
+  "table8": [
+    {
+      "Model": "Logistic regression",
+      "Accuracy (%)": 99.27,
+      "Precision (%)": 98.53,
+      "Recall (%)": 98.69,
+      "ROC-AUC": 0.9959,
+      "ROC-AUC SD": 0.0005,
+      "Brier score": 0.0073
+    },
+    {
+      "Model": "Multilayer perceptron",
+      "Accuracy (%)": 99.27,
+      "Precision (%)": 98.57,
+      "Recall (%)": 98.66,
+      "ROC-AUC": 0.9959,
+      "ROC-AUC SD": 0.0005,
+      "Brier score": 0.007
+    },
+    {
+      "Model": "Random forest",
+      "Accuracy (%)": 99.25,
+      "Precision (%)": 98.46,
+      "Recall (%)": 98.7,
+      "ROC-AUC": 0.9959,
+      "ROC-AUC SD": 0.0003,
+      "Brier score": 0.008
+    },
+    {
+      "Model": "LightGBM",
+      "Accuracy (%)": 99.27,
+      "Precision (%)": 98.56,
+      "Recall (%)": 98.67,
+      "ROC-AUC": 0.9959,
+      "ROC-AUC SD": 0.0005,
+      "Brier score": 0.007
+    },
+    {
+      "Model": "XGBoost",
+      "Accuracy (%)": 99.28,
+      "Precision (%)": 98.59,
+      "Recall (%)": 98.67,
+      "ROC-AUC": 0.9961,
+      "ROC-AUC SD": 0.0005,
+      "Brier score": 0.0069
+    }
+  ],
+  "shap_top_features": [
+    {
+      "feature": "c__NatureTitle_ Amputations involving bone loss",
+      "mean_abs_shap": 0.9584531188011169
+    },
+    {
+      "feature": "c__NatureTitle_ Amputations, avulsions, enucleations  unspecified",
+      "mean_abs_shap": 0.8689978718757629
+    },
+    {
+      "feature": "c__Part of Body Title_ Finger or thumb tip(s), nail(s)",
+      "mean_abs_shap": 0.7426910400390625
+    },
+    {
+      "feature": "c__Part of Body Title_Abdomen, except internal location of diseases or disorders",
+      "mean_abs_shap": 0.715371310710907
+    },
+    {
+      "feature": "c__NatureTitle_Amputations",
+      "mean_abs_shap": 0.6995241045951843
+    },
+    {
+      "feature": "c__Part of Body Title_Hip(s)",
+      "mean_abs_shap": 0.6347905993461609
+    },
+    {
+      "feature": "c__Part of Body Title_Brain",
+      "mean_abs_shap": 0.5416017770767212
+    },
+    {
+      "feature": "c__EventTitle_Struck by discharged object or substance",
+      "mean_abs_shap": 0.45845410227775574
+    },
+    {
+      "feature": "c__Part of Body Title_BODY SYSTEMS",
+      "mean_abs_shap": 0.4456571638584137
+    },
+    {
+      "feature": "c__Secondary Source Title_ Gloves, handguards  except disposable, electric insulating",
+      "mean_abs_shap": 0.32919347286224365
+    },
+    {
+      "feature": "c__EventTitle_Other fall to lower level less than 6 feet",
+      "mean_abs_shap": 0.32250773906707764
+    },
+    {
+      "feature": "c__Primary NAICS_238310",
+      "mean_abs_shap": 0.2918583154678345
+    },
+    {
+      "feature": "c__EventTitle_Fall on same level due to slipping ",
+      "mean_abs_shap": 0.2849141061306
+    },
+    {
+      "feature": "c__Primary NAICS_238160",
+      "mean_abs_shap": 0.2844269573688507
+    },
+    {
+      "feature": "c__NatureTitle_OTHER",
+      "mean_abs_shap": 0.273109495639801
+    }
+  ],
+  "shap_model": "XGBoost",
+  "fusion_grid_top": [
+    {
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.0,
+      "w4": 1.0,
+      "AUC": 0.998371801479927
+    },
+    {
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.05,
+      "w4": 0.95,
+      "AUC": 0.9972643004823099
+    },
+    {
+      "w1": 0.05,
+      "w2": 0.0,
+      "w3": 0.0,
+      "w4": 0.95,
+      "AUC": 0.9972313618539155
+    },
+    {
+      "w1": 0.0,
+      "w2": 0.05,
+      "w3": 0.0,
+      "w4": 0.95,
+      "AUC": 0.997151769258414
+    },
+    {
+      "w1": 0.05,
+      "w2": 0.0,
+      "w3": 0.05,
+      "w4": 0.8999999999999999,
+      "AUC": 0.9967745676537486
+    },
+    {
+      "w1": 0.0,
+      "w2": 0.05,
+      "w3": 0.05,
+      "w4": 0.8999999999999999,
+      "AUC": 0.9966555334912373
+    },
+    {
+      "w1": 0.05,
+      "w2": 0.05,
+      "w3": 0.0,
+      "w4": 0.8999999999999999,
+      "AUC": 0.9965852757222713
+    },
+    {
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.1,
+      "w4": 0.9,
+      "AUC": 0.99634230349682
+    },
+    {
+      "w1": 0.05,
+      "w2": 0.05,
+      "w3": 0.05,
+      "w4": 0.8499999999999999,
+      "AUC": 0.9962632938696682
+    },
+    {
+      "w1": 0.1,
+      "w2": 0.0,
+      "w3": 0.0,
+      "w4": 0.9,
+      "AUC": 0.9961955146328069
+    }
+  ],
+  "fusion_draft_weights": [
+    {
+      "w1": 0.30000000000000004,
+      "w2": 0.30000000000000004,
+      "w3": 0.15000000000000002,
+      "w4": 0.2499999999999999,
+      "AUC": 0.9841842570281605
+    }
+  ],
+  "table5": [
+    {
+      "model": "yolov8n",
+      "mAP@0.5": 0.2289,
+      "mAP@0.5:0.95": 0.1076,
+      "mAP@0.5 SD": NaN,
+      "Latency (ms, T4 FP16)": 13.6,
+      "Throughput (FPS)": 73.3
+    },
+    {
+      "model": "yolov8s",
+      "mAP@0.5": 0.4996,
+      "mAP@0.5:0.95": 0.2785,
+      "mAP@0.5 SD": NaN,
+      "Latency (ms, T4 FP16)": 13.6,
+      "Throughput (FPS)": 73.3
+    }
+  ],
+  "table9": [
+    {
+      "Pipeline stage": "Frame decode and preprocess",
+      "Mean latency (ms)": 1.3
+    },
+    {
+      "Pipeline stage": "Detection inference (yolov8s, FP16)",
+      "Mean latency (ms)": 13.6
+    },
+    {
+      "Pipeline stage": "Detection inference (CPU proxy, FP32)",
+      "Mean latency (ms)": 136.4
+    }
+  ]
+}

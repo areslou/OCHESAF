@@ -1,0 +1,4 @@
+Pipeline stage,Mean latency (ms)
+Frame decode and preprocess,1.2
+"Detection inference (yolov8n, FP16)",10.6
+"Detection inference (CPU proxy, FP32)",53.6

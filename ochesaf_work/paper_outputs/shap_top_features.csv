@@ -1,0 +1,16 @@
+feature,mean_abs_shap
+c__Part of Body Title_Fingertip(s),1.1924149
+"c__Part of Body Title_Finger(s), fingernail(s), n.e.c.",0.77451587
+"c__EventTitle_Caught in running equipment or machinery, unspecified",0.7283954
+"c__Part of Body Title_ Finger or thumb tip(s), nail(s)",0.6594476
+c__EventTitle_Contact with hot objects or substances,0.65845484
+c__EventTitle_Struck by discharged object or substance,0.6430624
+"c__EventTitle_Caught in running equipment or machinery, n.e.c.",0.62673527
+c__Part of Body Title_Brain,0.61595625
+c__EventTitle_Other fall to lower level 6 to 10 feet,0.60550284
+c__Part of Body Title_Lower leg(s),0.58599854
+c__Part of Body Title_ Other finger(s)  n.e.c.,0.54415834
+c__Part of Body Title_Hip(s),0.53188306
+c__Part of Body Title_OTHER,0.51690876
+"c__Part of Body Title_Abdomen, except internal location of diseases or disorders",0.49051735
+c__Part of Body Title_Knee(s),0.48755157

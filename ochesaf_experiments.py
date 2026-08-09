@@ -432,7 +432,7 @@ import shutil
 # a Helmet box is compliant, a No_Helmet box non-compliant. Crops are pooled
 # across the source splits and re-split 70/15/15, stratified by label, because
 # the source test split does not contain both classes.
-CROP_TASK = "helmet"          # "helmet" or "glove"
+CROP_TASK = "glove"          # "helmet" or "glove"
 
 TASKS = {"helmet": {"pos": ["helmet"], "neg": ["no_helmet"]},
          "glove":  {"pos": ["glove"],  "neg": ["no_glove"]}}
@@ -623,24 +623,25 @@ if TARGET_RULE == "amputation":
 elif TARGET_RULE == "ita_outcome":
     y = raw["incident_outcome"].isin([1, 2]).astype(int)
 
-CANDIDATE_FEATURES = ["NatureTitle", "Part of Body Title", "EventTitle", "SourceTitle",
+CANDIDATE_FEATURES = ["Part of Body Title", "EventTitle", "SourceTitle",
                       "Secondary Source Title", "Primary NAICS", "State", "EmployerType",
                       "type_of_incident", "establishment_size", "annual_average_employees"]
 FEATS = [c for c in CANDIDATE_FEATURES if c in raw.columns]
 LEAKY = ["Final Narrative", "narrative", "dafw_num_away", "djtr_num_tr", "Hospitalized", "Amputation"]
 
 X = raw[FEATS].copy()
-for c in X.columns:
-    if X[c].map(type).nunique() > 1:
-        X[c] = X[c].astype(str)
 if "EventDate" in raw.columns:
     d = pd.to_datetime(raw["EventDate"], errors="coerce")
     X["month"] = d.dt.month; X["dayofweek"] = d.dt.dayofweek
 
+NUMERIC = {"month", "dayofweek"}
 for c in X.columns:
-    if X[c].dtype == object:
-        top = X[c].value_counts().nlargest(40).index
-        X[c] = X[c].where(X[c].isin(top), "OTHER").astype("category")
+    if c in NUMERIC:
+        X[c] = pd.to_numeric(X[c], errors="coerce")
+    else:
+        s = X[c].astype(str)
+        top = s.value_counts().nlargest(40).index
+        X[c] = s.where(s.isin(top), "OTHER").astype("category")
 
 mask = y.notna()
 X, y = X[mask], y[mask].astype(int)
@@ -810,12 +811,12 @@ blocks = [to_md(pd.DataFrame(RESULTS["table4_helmet"]),
           to_md(pd.DataFrame(RESULTS["table7"]), "Table 7. Hazard detection performance") if RESULTS["table7"] else "",
           to_md(t8, "Table 8. Risk prediction performance (stratified 5-fold CV)"),
           to_md(t9, "Table 9. Measured pipeline latency")]
-open(f"{CONFIG['OUT']}/paper_tables.md", "w").write("\n".join(b for b in blocks if b))
+open(f"{CONFIG['OUT']}/paper_tables_{CROP_TASK}.md", "w").write("\n".join(b for b in blocks if b))
 
 for k in ["table4", "table4_helmet", "table4_glove", "table5", "table6",
           "table7", "table8", "table9"]:
     if RESULTS.get(k):
-        pd.DataFrame(RESULTS[k]).to_csv(f"{CONFIG['OUT']}/{k}.csv", index=False)
+        pd.DataFrame(RESULTS[k]).to_csv(f"{CONFIG['OUT']}/{k}_{CROP_TASK}.csv", index=False)
 
 pkgs = {}
 for p in ["torch", "ultralytics", "timm", "scikit-learn", "xgboost", "lightgbm", "shap", "numpy", "pandas"]:
