@@ -1,7 +1,20 @@
-import os, json, numpy as np, pandas as pd, matplotlib.pyplot as plt
+"""
+Risk prediction only. Runs Part E of the pipeline without retraining the
+detectors or classifiers. Nature-of-injury is excluded from the features
+because it encodes the target.
+
+Run:  python run_parte.py
+"""
+
+import os, json, re
+import numpy as np, pandas as pd, matplotlib.pyplot as plt
+
 WORKDIR = os.path.abspath("./ochesaf_work")
 OUT = os.path.join(WORKDIR, "paper_outputs")
+os.makedirs(OUT, exist_ok=True)
 
+
+# %% DATA
 raw = pd.read_csv(os.path.join(WORKDIR, "incident_data.csv"), low_memory=False)
 y = (raw["Amputation"].fillna(0).astype(float) > 0).astype(int)
 
@@ -25,6 +38,8 @@ for c in X.columns:
 print("features:", list(X.columns))
 print("rows:", len(X), "| positive rate:", round(y.mean(), 4))
 
+
+# %% MODEL COMPARISON
 from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
@@ -67,7 +82,8 @@ for name, clf in MODELS.items():
         pipe.fit(X.iloc[tr], y.iloc[tr])
         prob = pipe.predict_proba(X.iloc[te])[:, 1]
         pred = (prob > 0.5).astype(int)
-        P, R, _, _ = precision_recall_fscore_support(y.iloc[te], pred, average="binary", zero_division=0)
+        P, R, _, _ = precision_recall_fscore_support(y.iloc[te], pred,
+                                                     average="binary", zero_division=0)
         accs.append(accuracy_score(y.iloc[te], pred)); aucs.append(roc_auc_score(y.iloc[te], prob))
         briers.append(brier_score_loss(y.iloc[te], prob)); ps.append(P); rs.append(R)
     rows.append({"Model": name, "Accuracy (%)": round(np.mean(accs)*100, 2),
@@ -77,12 +93,16 @@ for name, clf in MODELS.items():
     print(rows[-1])
 
 t8 = pd.DataFrame(rows).sort_values("ROC-AUC")
-print("\n--- Table 8 ---"); print(t8.to_string(index=False))
+print("\nRisk prediction")
+print(t8.to_string(index=False))
 t8.to_csv(os.path.join(OUT, "table8.csv"), index=False)
 
+
+# %% SHAP ATTRIBUTION
 import shap
 best_name = t8.iloc[-1]["Model"]
 print("explaining:", best_name)
+
 pipe = Pipeline([("pre", pre), ("clf", MODELS[best_name])]).fit(X, y)
 Xt = pipe.named_steps["pre"].transform(X)
 Xt = Xt.toarray() if hasattr(Xt, "toarray") else Xt
@@ -91,14 +111,13 @@ sub = np.random.RandomState(0).choice(len(Xt), size=min(2000, len(Xt)), replace=
 sv = shap.TreeExplainer(pipe.named_steps["clf"]).shap_values(Xt[sub])
 sv = sv[1] if isinstance(sv, list) else sv
 
-import re
 def shorten(s):
     s = re.sub(r"^[cn]__", "", s)
     s = s.replace("Part of Body Title_", "Body: ").replace("EventTitle_", "Event: ")
     s = s.replace("SourceTitle_", "Source: ").replace("Secondary Source Title_", "Src2: ")
     s = s.replace("Primary NAICS_", "NAICS ").replace("State_", "State: ")
     s = re.sub(r"\s+", " ", s).strip()
-    return (s[:45] + "…") if len(s) > 46 else s
+    return (s[:45] + "\u2026") if len(s) > 46 else s
 
 short_names = [shorten(n) for n in names]
 
